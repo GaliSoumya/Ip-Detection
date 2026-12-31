@@ -31,7 +31,6 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Trust the hosting platform's single reverse-proxy hop.
-// Verify this matches your hosting setup before production use.
 app.set("trust proxy", 1);
 
 app.get("/", (_req: Request, res: Response) => {
