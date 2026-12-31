@@ -1,29 +1,3 @@
-// import express, { Request, Response } from "express";
-
-// const app = express();
-// const PORT = 3000;
-
-// app.get("/api/ip", (req: Request, res: Response) => {
-//     let ip = req.socket.remoteAddress || "";
-//     // Convert IPv4-mapped IPv6 to IPv4
-//     // if (ip.startsWith("::ffff:")) {
-//     //     ip = ip.replace("::ffff:", "");
-//     // }
-//     res.json({
-//         ip,
-//         source: "my-own-ip-service",
-//     });
-// });
-
-// app.get("/", (_req: Request, res: Response) => {
-//     res.send("My IP Detection Service is running!");
-// });
-
-// app.listen(PORT, "0.0.0.0", () => {
-//     console.log(`Server running on port ${PORT}`);
-// });
-
-
 import express, { Request, Response } from "express";
 
 const app = express();
@@ -37,18 +11,15 @@ app.get("/", (_req: Request, res: Response) => {
   res.send("My IP Detection Service is running!");
 });
 
-app.get("/api/ip", (req: Request, res: Response) => {
-  let ip = req.ip || req.socket.remoteAddress || "";
-
-  // Normalize IPv4-mapped IPv6 addresses
-  if (ip.startsWith("::ffff:")) {
-    ip = ip.substring(7);
-  }
-
+app.get("/api/debug-ip", (req: Request, res: Response) => {
   res.json({
-    ip,
-    source: "my-own-ip-service",
+    expressIp: req.ip,
+    socketIp: req.socket.remoteAddress,
+    forwardedFor: req.headers["x-forwarded-for"],
+    realIp: req.headers["x-real-ip"],
+    forwardedHost: req.headers["x-forwarded-host"],
     protocol: req.protocol,
+    hostname: req.hostname
   });
 });
 
